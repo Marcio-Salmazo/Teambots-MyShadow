@@ -1,0 +1,401 @@
+[gd_scene format=4 uid="uid://csgty3osfp3a"]
+
+[ext_resource type="Texture2D" uid="uid://67dfqsc1xaqp" path="res://Assets/Raw Sprites/House/Sprite-0043.png" id="9_j8wto"]
+[ext_resource type="Texture2D" uid="uid://dyywlmflt7glu" path="res://Assets/Raw Sprites/House/Sprite-0005a.png" id="10_j8wto"]
+[ext_resource type="Texture2D" uid="uid://cgyxcspyk6qw1" path="res://Assets/Raw Sprites/House/Sprite-0004a.png" id="12_204ke"]
+[ext_resource type="TileSet" uid="uid://bw0jib64oaf20" path="res://Assets/Raw Sprites/House Tiles/Corredor.tres" id="15_45qh7"]
+[ext_resource type="Texture2D" uid="uid://b1ibsgbhcmaln" path="res://Assets/Raw Sprites/Corredor/Sprite-0009.png" id="16_53q5d"]
+[ext_resource type="Texture2D" uid="uid://bmo8sxio477h1" path="res://Assets/Raw Sprites/Corredor/Sprite-0006.png" id="17_4n25s"]
+[ext_resource type="Texture2D" uid="uid://nofdyardx30a" path="res://Assets/Raw Sprites/Corredor/Sprite-0007.png" id="18_1lo3c"]
+[ext_resource type="Texture2D" uid="uid://c48ige3wtghuk" path="res://Assets/Raw Sprites/Corredor/Sprite-0003.png" id="18_204ke"]
+[ext_resource type="Texture2D" uid="uid://ddqj1vfufrxq2" path="res://Assets/Raw Sprites/Corredor/Sprite-0014.png" id="20_qmov7"]
+[ext_resource type="Texture2D" uid="uid://2e4co68popgi" path="res://Assets/Raw Sprites/Corredor/Sprite-0011.png" id="24_m44e3"]
+[ext_resource type="Texture2D" uid="uid://dyx3we37oxda1" path="res://Assets/Raw Sprites/Corredor/Sprite-0012.png" id="25_26ev0"]
+[ext_resource type="Texture2D" uid="uid://bfo31jfjhcd4y" path="res://Assets/Raw Sprites/Corredor/Sprite-0013.png" id="26_meebk"]
+[ext_resource type="Texture2D" uid="uid://efifjhbg5akt" path="res://Assets/Raw Sprites/Corredor/SpriteCinzaDoChao.jpeg" id="27_c6al5"]
+[ext_resource type="Script" uid="uid://bstte0e12dttf" path="res://Assets/Scripts/PlayerController.gd" id="46_bx030"]
+[ext_resource type="Texture2D" uid="uid://bsksqa6sorv8o" path="res://Assets/Raw Sprites/Characters/player/Lucy_Andando.png" id="47_hdw6t"]
+[ext_resource type="Texture2D" uid="uid://bhmi6pg1ykjlg" path="res://Assets/Raw Sprites/Characters/player/Lucy_Parado.png" id="48_xr4hb"]
+[ext_resource type="Script" uid="uid://b7r1g4wxnjch4" path="res://Assets/Scripts/StateMachine.gd" id="49_xaqvh"]
+[ext_resource type="Script" uid="uid://qxrt8gwgkc74" path="res://Assets/Scripts/AnimationsController.gd" id="50_ihcmp"]
+[ext_resource type="Script" uid="uid://bfgnro646q0uc" path="res://Assets/Scripts/Camera2D.gd" id="51_pfp5h"]
+[ext_resource type="Script" uid="uid://d3ersle61m31l" path="res://Assets/Scripts/levels.gd" id="52_levels"]
+[ext_resource type="PackedScene" uid="uid://c1vd456q8jd3n" path="res://Assets/Scenes/pathway.tscn" id="53_pathway"]
+[ext_resource type="Script" uid="uid://bkg1meulxw03h" path="res://Assets/Scenes/pathway.gd" id="54_pathwaygd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_44a6y"]
+size = Vector2(61, 41)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_204ke"]
+size = Vector2(27, 42)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n1roc"]
+size = Vector2(14.129, 9.499966)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7hhx8"]
+atlas = ExtResource("47_hdw6t")
+region = Rect2(0, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pwygm"]
+atlas = ExtResource("47_hdw6t")
+region = Rect2(70, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qbvt2"]
+atlas = ExtResource("47_hdw6t")
+region = Rect2(140, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pt1vb"]
+atlas = ExtResource("47_hdw6t")
+region = Rect2(210, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sqr4b"]
+atlas = ExtResource("47_hdw6t")
+region = Rect2(280, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vcnxq"]
+atlas = ExtResource("47_hdw6t")
+region = Rect2(350, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7p0os"]
+atlas = ExtResource("47_hdw6t")
+region = Rect2(420, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wfa8e"]
+atlas = ExtResource("47_hdw6t")
+region = Rect2(490, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qanb0"]
+atlas = ExtResource("47_hdw6t")
+region = Rect2(560, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qg135"]
+atlas = ExtResource("47_hdw6t")
+region = Rect2(630, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jqoow"]
+atlas = ExtResource("48_xr4hb")
+region = Rect2(0, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bgqkl"]
+atlas = ExtResource("48_xr4hb")
+region = Rect2(70, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_whrs2"]
+atlas = ExtResource("48_xr4hb")
+region = Rect2(140, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bl85x"]
+atlas = ExtResource("48_xr4hb")
+region = Rect2(210, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1rxbo"]
+atlas = ExtResource("48_xr4hb")
+region = Rect2(280, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4o0qc"]
+atlas = ExtResource("48_xr4hb")
+region = Rect2(350, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kshq4"]
+atlas = ExtResource("48_xr4hb")
+region = Rect2(420, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_th8he"]
+atlas = ExtResource("48_xr4hb")
+region = Rect2(490, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7kqlg"]
+atlas = ExtResource("48_xr4hb")
+region = Rect2(560, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ociog"]
+atlas = ExtResource("48_xr4hb")
+region = Rect2(630, 0, 70, 70)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mqgu6"]
+atlas = ExtResource("48_xr4hb")
+region = Rect2(700, 0, 70, 70)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u0egc"]
+animations = [{
+"frames": [{
+"duration": 1.2,
+"texture": SubResource("AtlasTexture_7hhx8")
+}, {
+"duration": 1.2,
+"texture": SubResource("AtlasTexture_pwygm")
+}, {
+"duration": 1.2,
+"texture": SubResource("AtlasTexture_qbvt2")
+}, {
+"duration": 1.2,
+"texture": SubResource("AtlasTexture_pt1vb")
+}, {
+"duration": 1.2,
+"texture": SubResource("AtlasTexture_sqr4b")
+}, {
+"duration": 1.2,
+"texture": SubResource("AtlasTexture_vcnxq")
+}, {
+"duration": 1.2,
+"texture": SubResource("AtlasTexture_7p0os")
+}, {
+"duration": 1.2,
+"texture": SubResource("AtlasTexture_wfa8e")
+}, {
+"duration": 1.2,
+"texture": SubResource("AtlasTexture_qanb0")
+}, {
+"duration": 1.2,
+"texture": SubResource("AtlasTexture_qg135")
+}],
+"loop": 1,
+"name": &"andando",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_jqoow")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_bgqkl")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_whrs2")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_bl85x")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_1rxbo")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_4o0qc")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_kshq4")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_th8he")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_7kqlg")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_ociog")
+}, {
+"duration": 1.2,
+"texture": SubResource("AtlasTexture_mqgu6")
+}],
+"loop": 1,
+"name": &"parado",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_voltaporta"]
+size = Vector2(60, 138)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j8wto"]
+size = Vector2(60, 112)
+
+[node name="Corredor" type="Node2D" unique_id=1788938321]
+script = ExtResource("52_levels")
+
+[node name="spawn" type="Node" parent="." unique_id=8443408]
+
+[node name="Marker2D" type="Marker2D" parent="spawn" unique_id=1164506650 groups=["spawn_fantasma"]]
+position = Vector2(-620, 249)
+
+[node name="Marker2D2" type="Marker2D" parent="spawn" unique_id=640102695 groups=["spawn_fantasma"]]
+position = Vector2(1165, 286)
+
+[node name="Marker2D3" type="Marker2D" parent="spawn" unique_id=1726048981 groups=["spawn_fantasma"]]
+position = Vector2(299, -481)
+
+[node name="Marker2D4" type="Marker2D" parent="spawn" unique_id=252117384 groups=["spawn_fantasma"]]
+position = Vector2(377, 764)
+
+[node name="Corredor" type="TileMapLayer" parent="." unique_id=49958809]
+texture_filter = 1
+position = Vector2(-121, -345)
+tile_map_data = PackedByteArray("AAAEABAAAAAAAAAAAAAEABEAAAAAAAEAAAAEABIAAAAAAAIAAAAEABMAAAAAAAMAAAAEABQAAQAAAAAAAAAFABAAAAABAAAAAAAFABEAAAABAAEAAAAFABIAAAABAAIAAAAFABMAAAABAAMAAAAFABQAAQABAAAAAAAGABAAAAACAAAAAAAGABEAAAACAAEAAAAGABIAAAACAAIAAAAGABMAAAACAAMAAAAGABQAAQACAAAAAAAHABAAAAADAAAAAAAHABEAAAADAAEAAAAHABIAAAADAAIAAAAHABQAAQADAAAAAAAIABAAAAAEAAAAAAAIABEAAAAEAAEAAAAIABIAAAAEAAIAAAAIABMAAAAEAAMAAAAIABQAAQAEAAAAAAAJABAAAAAFAAAAAAAJABEAAAAFAAEAAAAJABIAAAAFAAIAAAAJABMAAAAFAAMAAAAJABQAAQAFAAAAAAAKABAAAAAGAAAAAAAKABEAAAAGAAEAAAAKABIAAAAGAAIAAAAKABMAAAAGAAMAAAAKABQAAQAGAAAAAAALABAAAAAHAAAAAAALABEAAAAHAAEAAAALABIAAAAHAAIAAAALABMAAAAHAAMAAAALABQAAQAHAAAAAAAMABAAAAAIAAAAAAAMABEAAAAIAAEAAAAMABIAAAAIAAIAAAAMABMAAAAIAAMAAAAMABQAAQAIAAAAAAANABAAAAAJAAAAAAANABEAAAAJAAEAAAANABIAAAAJAAIAAAANABMAAAAJAAMAAAANABQAAQAJAAAAAAAOABAAAAAKAAAAAAAOABEAAAAKAAEAAAAOABIAAAAKAAIAAAAOABMAAAAKAAMAAAAOABQAAQAKAAAAAAAPABAAAAALAAAAAAAPABEAAAALAAEAAAAPABIAAAALAAIAAAAPABMAAAALAAMAAAAPABQAAQALAAAAAAAQABAAAAAMAAAAAAAQABEAAAAMAAEAAAAQABIAAAAMAAIAAAAQABMAAAAMAAMAAAAQABQAAQAMAAAAAAARABAAAAANAAAAAAARABEAAAANAAEAAAARABIAAAANAAIAAAARABMAAAANAAMAAAARABQAAQANAAAAAAASABAAAAAAAAAAAAASABEAAAAAAAEAAAASABIAAAAAAAIAAAASABMAAAAAAAMAAAASABQAAQAOAAAAAAATABAAAAADAAEAAAATABEAAAADAAEAAAATABIAAAADAAEAAAATABMAAAADAAEAAAATABQAAAADAAEAAAAEABUAAQAAAAEAAAAFABUAAQABAAEAAAAGABUAAQACAAEAAAAHABUAAQADAAEAAAAIABUAAQAEAAEAAAAJABUAAQAFAAEAAAAKABUAAQAGAAEAAAALABUAAQAHAAEAAAAMABUAAQAIAAEAAAANABUAAQAJAAEAAAAOABUAAQAKAAEAAAAPABUAAQALAAEAAAAQABUAAQAMAAEAAAARABUAAQANAAEAAAASABUAAQAOAAEAAAATABUAAAADAAEAAAAHABMAAAADAAMAAAADABAAAAABAAEAAAADABEAAAABAAEAAAADABIAAAABAAEAAAADABMAAAABAAEAAAADABQAAAABAAEAAAADABUAAAABAAEAAAADABYAAAAAAAEAAAAEABYAAAABAAEAAAAFABYAAAACAAEAAAAGABYAAAADAAEAAAAHABYAAAAEAAEAAAAIABYAAAAFAAEAAAAJABYAAAAGAAEAAAAKABYAAAAHAAEAAAALABYAAAAIAAEAAAAMABYAAAAJAAEAAAANABYAAAAKAAEAAAAOABYAAAALAAEAAAAPABYAAAAMAAEAAAAQABYAAAANAAEAAAARABYAAAAAAAEAAAASABYAAAABAAEAAAATABYAAAADAAEAAAA=")
+tile_set = ExtResource("15_45qh7")
+
+[node name="Ajustes" type="Node" parent="Corredor" unique_id=774517553]
+
+[node name="Sprite0012" type="Sprite2D" parent="Corredor/Ajustes" unique_id=2143870446]
+position = Vector2(130, 204)
+texture = ExtResource("25_26ev0")
+
+[node name="Sprite0013" type="Sprite2D" parent="Corredor/Ajustes" unique_id=1947086729]
+position = Vector2(156, 205)
+texture = ExtResource("26_meebk")
+
+[node name="WhatsAppImage20261114At16_17_08" type="Sprite2D" parent="Corredor/Ajustes" unique_id=1123923314]
+position = Vector2(237, 411)
+scale = Vector2(3.0421052, 1)
+texture = ExtResource("27_c6al5")
+
+[node name="Sprite0009" type="Sprite2D" parent="Corredor" unique_id=98719375]
+position = Vector2(252, 579)
+texture = ExtResource("16_53q5d")
+
+[node name="Sprite0006" type="Sprite2D" parent="Corredor" unique_id=989526260]
+position = Vector2(264, 632)
+texture = ExtResource("17_4n25s")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Corredor/Sprite0006" unique_id=1782622523]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Corredor/Sprite0006/StaticBody2D" unique_id=292641967]
+position = Vector2(-0.5, 1.5)
+shape = SubResource("RectangleShape2D_44a6y")
+
+[node name="Sprite0007" type="Sprite2D" parent="Corredor" unique_id=1354541415]
+position = Vector2(346.75003, 692.75)
+scale = Vector2(1.0024998, 1.0624988)
+texture = ExtResource("18_1lo3c")
+metadata/_aseprite_wizard_interface_config_ = {
+"pending_changes": {
+"convert_fps_field": 60.0,
+"convert_ms_field": 16.0,
+"convert_to_fps": false,
+"embed_tex": true,
+"i_mode": 0,
+"keep_anim_length": false,
+"layers": [],
+"o_ex_p": "",
+"o_folder": "",
+"o_name": "",
+"only_visible": false,
+"player": "",
+"scale": "1.0",
+"slice": "",
+"source": "",
+"source_uid": -1
+},
+"slice_section": true
+}
+
+[node name="Sprite0016" type="Sprite2D" parent="Corredor" unique_id=1179972442]
+position = Vector2(178, 594)
+texture = ExtResource("9_j8wto")
+
+[node name="Sprite0005" type="Sprite2D" parent="Corredor" unique_id=1420312372]
+position = Vector2(498, 630)
+texture = ExtResource("10_j8wto")
+flip_h = true
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Corredor/Sprite0005" unique_id=1594528030]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Corredor/Sprite0005/StaticBody2D" unique_id=1407490639]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_204ke")
+
+[node name="Sprite0003" type="Sprite2D" parent="Corredor" unique_id=739223028]
+texture_filter = 1
+position = Vector2(447, 576)
+texture = ExtResource("18_204ke")
+
+[node name="Sprite0004" type="Sprite2D" parent="Corredor" unique_id=220893946]
+position = Vector2(312, 572)
+texture = ExtResource("12_204ke")
+
+[node name="Sprite0014" type="Sprite2D" parent="Corredor" unique_id=1041537538]
+position = Vector2(538, 593)
+texture = ExtResource("20_qmov7")
+
+[node name="Sprite0015" type="Sprite2D" parent="Corredor" unique_id=226705958]
+position = Vector2(359, 593)
+texture = ExtResource("20_qmov7")
+
+[node name="Sprite0011" type="Sprite2D" parent="Corredor" unique_id=1524823243]
+position = Vector2(282, 579)
+texture = ExtResource("24_m44e3")
+
+[node name="Player" type="Node" parent="." unique_id=979423441]
+
+[node name="Player" type="CharacterBody2D" parent="Player" unique_id=1089180727]
+physics_interpolation_mode = 1
+z_index = 2
+position = Vector2(329, 279)
+scale = Vector2(2.2, 2.2)
+collision_mask = 3
+floor_constant_speed = true
+floor_snap_length = 5.0
+script = ExtResource("46_bx030")
+animation_controller_path = NodePath("Animations Controller")
+state_machine_path = NodePath("StateMachine")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Player" unique_id=1875118058]
+position = Vector2(-0.40000612, 11.599997)
+scale = Vector2(0.637, 0.696)
+shape = SubResource("RectangleShape2D_n1roc")
+
+[node name="Player Visuals" type="Node2D" parent="Player/Player" unique_id=2070445439]
+
+[node name="Player Sprite" type="Node2D" parent="Player/Player/Player Visuals" unique_id=419812602]
+
+[node name="AnimatedSprite2D (player)" type="AnimatedSprite2D" parent="Player/Player/Player Visuals/Player Sprite" unique_id=2038285889]
+texture_filter = 1
+texture_repeat = 1
+position = Vector2(-6.935813e-06, 0)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_u0egc")
+animation = &"parado"
+speed_scale = 3.0
+
+[node name="StateMachine" type="Node" parent="Player/Player" unique_id=1074471888]
+script = ExtResource("49_xaqvh")
+
+[node name="Animations Controller" type="Node" parent="Player/Player" unique_id=1044391948]
+script = ExtResource("50_ihcmp")
+player_sprite_path = NodePath("../Player Visuals/Player Sprite/AnimatedSprite2D (player)")
+walk_animations = null
+idle_animations = null
+idle_fallback_frame = null
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=605804674 node_paths=PackedStringArray("player")]
+physics_interpolation_mode = 1
+position = Vector2(332, 257)
+zoom = Vector2(3.7, 3.7)
+process_callback = 0
+limit_left = 8
+limit_top = 170
+limit_right = 486
+limit_bottom = 358
+position_smoothing_enabled = true
+script = ExtResource("51_pfp5h")
+player = NodePath("../Player")
+
+[node name="MainHousePos" type="Marker2D" parent="." unique_id=1788938322]
+position = Vector2(332, 257)
+
+[node name="Transicao" type="Node" parent="." unique_id=1788938323]
+
+[node name="pathway" parent="Transicao" unique_id=1788938324 instance=ExtResource("53_pathway")]
+position = Vector2(320, 250)
+collision_layer = 5
+script = ExtResource("54_pathwaygd")
+nome = "Main House"
+
+[node name="CollisionShape2D" parent="Transicao/pathway" index="0" unique_id=1027692109]
+position = Vector2(6, -5)
+shape = SubResource("RectangleShape2D_voltaporta")
+
+[node name="Transicao2" type="Node" parent="." unique_id=1474672083]
+
+[node name="pathway" parent="Transicao2" unique_id=1064925599 instance=ExtResource("53_pathway")]
+position = Vector2(320, 250)
+collision_layer = 5
+script = ExtResource("54_pathwaygd")
+nome = "loop_corredor"
+
+[node name="CollisionShape2D" parent="Transicao2/pathway" index="0" unique_id=1027692109]
+position = Vector2(-262, 10)
+shape = SubResource("RectangleShape2D_j8wto")
+
+[connection signal="body_entered" from="Transicao/pathway" to="Transicao/pathway" method="_on_body_entered"]
+[connection signal="body_entered" from="Transicao2/pathway" to="Transicao2/pathway" method="_on_body_entered"]
+
+[editable path="Transicao/pathway"]
+[editable path="Transicao2/pathway"]
