@@ -1,0 +1,12 @@
+[
+  {
+    "id": "lucy_idle",
+    "name": "lucy_idle",
+    "file": "lucy_idle.json"
+  },
+  {
+    "id": "lucy_walk",
+    "name": "lucy_walk",
+    "file": "lucy_walk.json"
+  }
+]

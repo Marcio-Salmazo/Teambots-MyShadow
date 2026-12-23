@@ -1,0 +1,145 @@
+{
+  "id": "lucy_idle",
+  "name": "lucy_idle",
+  "version": 1,
+  "loop": true,
+  "loopFrom": 0,
+  "loopMode": "normal",
+  "baseSpeed": 1,
+  "anchorX": 0.5,
+  "anchorY": 1,
+  "frames": [
+    {
+      "img": "Lucy_idle.png",
+      "source": "Lucy_idle.png",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 70,
+        "h": 70
+      },
+      "duration": 6,
+      "events": []
+    },
+    {
+      "img": "Lucy_idle.png",
+      "source": "Lucy_idle.png",
+      "rect": {
+        "x": 70,
+        "y": 0,
+        "w": 70,
+        "h": 70
+      },
+      "duration": 6,
+      "events": []
+    },
+    {
+      "img": "Lucy_idle.png",
+      "source": "Lucy_idle.png",
+      "rect": {
+        "x": 140,
+        "y": 0,
+        "w": 70,
+        "h": 70
+      },
+      "duration": 6,
+      "events": []
+    },
+    {
+      "img": "Lucy_idle.png",
+      "source": "Lucy_idle.png",
+      "rect": {
+        "x": 210,
+        "y": 0,
+        "w": 70,
+        "h": 70
+      },
+      "duration": 6,
+      "events": []
+    },
+    {
+      "img": "Lucy_idle.png",
+      "source": "Lucy_idle.png",
+      "rect": {
+        "x": 280,
+        "y": 0,
+        "w": 70,
+        "h": 70
+      },
+      "duration": 6,
+      "events": []
+    },
+    {
+      "img": "Lucy_idle.png",
+      "source": "Lucy_idle.png",
+      "rect": {
+        "x": 350,
+        "y": 0,
+        "w": 70,
+        "h": 70
+      },
+      "duration": 6,
+      "events": []
+    },
+    {
+      "img": "Lucy_idle.png",
+      "source": "Lucy_idle.png",
+      "rect": {
+        "x": 420,
+        "y": 0,
+        "w": 70,
+        "h": 70
+      },
+      "duration": 6,
+      "events": []
+    },
+    {
+      "img": "Lucy_idle.png",
+      "source": "Lucy_idle.png",
+      "rect": {
+        "x": 490,
+        "y": 0,
+        "w": 70,
+        "h": 70
+      },
+      "duration": 6,
+      "events": []
+    },
+    {
+      "img": "Lucy_idle.png",
+      "source": "Lucy_idle.png",
+      "rect": {
+        "x": 560,
+        "y": 0,
+        "w": 70,
+        "h": 70
+      },
+      "duration": 6,
+      "events": []
+    },
+    {
+      "img": "Lucy_idle.png",
+      "source": "Lucy_idle.png",
+      "rect": {
+        "x": 630,
+        "y": 0,
+        "w": 70,
+        "h": 70
+      },
+      "duration": 6,
+      "events": []
+    },
+    {
+      "img": "Lucy_idle.png",
+      "source": "Lucy_idle.png",
+      "rect": {
+        "x": 700,
+        "y": 0,
+        "w": 70,
+        "h": 70
+      },
+      "duration": 6,
+      "events": []
+    }
+  ]
+}
