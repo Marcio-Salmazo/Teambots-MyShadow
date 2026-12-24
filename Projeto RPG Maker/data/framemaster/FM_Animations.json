@@ -18,10 +18,5 @@
     "id": "lucy_walk_left",
     "name": "lucy_walk_left",
     "file": "lucy_walk_left.json"
-  },
-  {
-    "id": "new_anim",
-    "name": "lucy_walk_left",
-    "file": "new_anim.json"
   }
 ]

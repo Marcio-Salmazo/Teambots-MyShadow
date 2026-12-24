@@ -10,8 +10,8 @@
   "anchorY": 1,
   "frames": [
     {
-      "img": "atlas_lucy_idle_left.png",
-      "source": "atlas_lucy_idle_left.png",
+      "img": "lucy_idle_left.png",
+      "source": "lucy_idle_left.png",
       "rect": {
         "x": 0,
         "y": 0,
@@ -21,13 +21,15 @@
       "duration": 6,
       "events": [],
       "offsetX": 0,
-      "offsetY": 0
+      "offsetY": 0,
+      "scaleX": 1.5,
+      "scaleY": 1.5
     },
     {
-      "img": "atlas_lucy_idle_left.png",
-      "source": "atlas_lucy_idle_left.png",
+      "img": "lucy_idle_left.png",
+      "source": "lucy_idle_left.png",
       "rect": {
-        "x": 71,
+        "x": 70,
         "y": 0,
         "w": 70,
         "h": 70
@@ -35,13 +37,15 @@
       "duration": 6,
       "events": [],
       "offsetX": 0,
-      "offsetY": 0
+      "offsetY": 0,
+      "scaleX": 1.5,
+      "scaleY": 1.5
     },
     {
-      "img": "atlas_lucy_idle_left.png",
-      "source": "atlas_lucy_idle_left.png",
+      "img": "lucy_idle_left.png",
+      "source": "lucy_idle_left.png",
       "rect": {
-        "x": 142,
+        "x": 140,
         "y": 0,
         "w": 70,
         "h": 70
@@ -49,13 +53,15 @@
       "duration": 6,
       "events": [],
       "offsetX": 0,
-      "offsetY": 0
+      "offsetY": 0,
+      "scaleX": 1.5,
+      "scaleY": 1.5
     },
     {
-      "img": "atlas_lucy_idle_left.png",
-      "source": "atlas_lucy_idle_left.png",
+      "img": "lucy_idle_left.png",
+      "source": "lucy_idle_left.png",
       "rect": {
-        "x": 213,
+        "x": 210,
         "y": 0,
         "w": 70,
         "h": 70
@@ -63,13 +69,15 @@
       "duration": 6,
       "events": [],
       "offsetX": 0,
-      "offsetY": 0
+      "offsetY": 0,
+      "scaleX": 1.5,
+      "scaleY": 1.5
     },
     {
-      "img": "atlas_lucy_idle_left.png",
-      "source": "atlas_lucy_idle_left.png",
+      "img": "lucy_idle_left.png",
+      "source": "lucy_idle_left.png",
       "rect": {
-        "x": 284,
+        "x": 280,
         "y": 0,
         "w": 70,
         "h": 70
@@ -77,13 +85,15 @@
       "duration": 6,
       "events": [],
       "offsetX": 0,
-      "offsetY": 0
+      "offsetY": 0,
+      "scaleX": 1.5,
+      "scaleY": 1.5
     },
     {
-      "img": "atlas_lucy_idle_left.png",
-      "source": "atlas_lucy_idle_left.png",
+      "img": "lucy_idle_left.png",
+      "source": "lucy_idle_left.png",
       "rect": {
-        "x": 355,
+        "x": 350,
         "y": 0,
         "w": 70,
         "h": 70
@@ -91,13 +101,15 @@
       "duration": 6,
       "events": [],
       "offsetX": 0,
-      "offsetY": 0
+      "offsetY": 0,
+      "scaleX": 1.5,
+      "scaleY": 1.5
     },
     {
-      "img": "atlas_lucy_idle_left.png",
-      "source": "atlas_lucy_idle_left.png",
+      "img": "lucy_idle_left.png",
+      "source": "lucy_idle_left.png",
       "rect": {
-        "x": 426,
+        "x": 420,
         "y": 0,
         "w": 70,
         "h": 70
@@ -105,63 +117,73 @@
       "duration": 6,
       "events": [],
       "offsetX": 0,
-      "offsetY": 0
+      "offsetY": 0,
+      "scaleX": 1.5,
+      "scaleY": 1.5
     },
     {
-      "img": "atlas_lucy_idle_left.png",
-      "source": "atlas_lucy_idle_left.png",
+      "img": "lucy_idle_left.png",
+      "source": "lucy_idle_left.png",
       "rect": {
-        "x": 0,
-        "y": 71,
+        "x": 490,
+        "y": 0,
         "w": 70,
         "h": 70
       },
       "duration": 6,
       "events": [],
       "offsetX": 0,
-      "offsetY": 0
+      "offsetY": 0,
+      "scaleX": 1.5,
+      "scaleY": 1.5
     },
     {
-      "img": "atlas_lucy_idle_left.png",
-      "source": "atlas_lucy_idle_left.png",
+      "img": "lucy_idle_left.png",
+      "source": "lucy_idle_left.png",
       "rect": {
-        "x": 71,
-        "y": 71,
+        "x": 560,
+        "y": 0,
         "w": 70,
         "h": 70
       },
       "duration": 6,
       "events": [],
       "offsetX": 0,
-      "offsetY": 0
+      "offsetY": 0,
+      "scaleX": 1.5,
+      "scaleY": 1.5
     },
     {
-      "img": "atlas_lucy_idle_left.png",
-      "source": "atlas_lucy_idle_left.png",
+      "img": "lucy_idle_left.png",
+      "source": "lucy_idle_left.png",
       "rect": {
-        "x": 142,
-        "y": 71,
+        "x": 630,
+        "y": 0,
         "w": 70,
         "h": 70
       },
       "duration": 6,
       "events": [],
       "offsetX": 0,
-      "offsetY": 0
+      "offsetY": 0,
+      "scaleX": 1.5,
+      "scaleY": 1.5
     },
     {
-      "img": "atlas_lucy_idle_left.png",
-      "source": "atlas_lucy_idle_left.png",
+      "img": "lucy_idle_left.png",
+      "source": "lucy_idle_left.png",
       "rect": {
-        "x": 213,
-        "y": 71,
+        "x": 700,
+        "y": 0,
         "w": 70,
         "h": 70
       },
       "duration": 6,
       "events": [],
       "offsetX": 0,
-      "offsetY": 0
+      "offsetY": 0,
+      "scaleX": 1.5,
+      "scaleY": 1.5
     }
   ]
 }
