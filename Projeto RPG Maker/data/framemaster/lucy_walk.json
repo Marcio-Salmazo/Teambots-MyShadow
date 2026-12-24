@@ -10,8 +10,8 @@
   "anchorY": 1,
   "frames": [
     {
-      "img": "lucy_walk.png",
-      "source": "lucy_walk.png",
+      "img": "atlas_lucy_walk.png",
+      "source": "atlas_lucy_walk.png",
       "rect": {
         "x": 0,
         "y": 0,
@@ -19,115 +19,135 @@
         "h": 70
       },
       "duration": 6,
-      "events": []
+      "events": [],
+      "offsetX": 0,
+      "offsetY": 0
     },
     {
-      "img": "lucy_walk.png",
-      "source": "lucy_walk.png",
+      "img": "atlas_lucy_walk.png",
+      "source": "atlas_lucy_walk.png",
       "rect": {
-        "x": 70,
+        "x": 71,
         "y": 0,
         "w": 70,
         "h": 70
       },
       "duration": 6,
-      "events": []
+      "events": [],
+      "offsetX": 0,
+      "offsetY": 0
     },
     {
-      "img": "lucy_walk.png",
-      "source": "lucy_walk.png",
+      "img": "atlas_lucy_walk.png",
+      "source": "atlas_lucy_walk.png",
       "rect": {
-        "x": 140,
+        "x": 142,
         "y": 0,
         "w": 70,
         "h": 70
       },
       "duration": 6,
-      "events": []
+      "events": [],
+      "offsetX": 0,
+      "offsetY": 0
     },
     {
-      "img": "lucy_walk.png",
-      "source": "lucy_walk.png",
+      "img": "atlas_lucy_walk.png",
+      "source": "atlas_lucy_walk.png",
       "rect": {
-        "x": 210,
+        "x": 213,
         "y": 0,
         "w": 70,
         "h": 70
       },
       "duration": 6,
-      "events": []
+      "events": [],
+      "offsetX": 0,
+      "offsetY": 0
     },
     {
-      "img": "lucy_walk.png",
-      "source": "lucy_walk.png",
+      "img": "atlas_lucy_walk.png",
+      "source": "atlas_lucy_walk.png",
       "rect": {
-        "x": 280,
+        "x": 284,
         "y": 0,
         "w": 70,
         "h": 70
       },
       "duration": 6,
-      "events": []
+      "events": [],
+      "offsetX": 0,
+      "offsetY": 0
     },
     {
-      "img": "lucy_walk.png",
-      "source": "lucy_walk.png",
+      "img": "atlas_lucy_walk.png",
+      "source": "atlas_lucy_walk.png",
       "rect": {
-        "x": 350,
+        "x": 355,
         "y": 0,
         "w": 70,
         "h": 70
       },
       "duration": 6,
-      "events": []
+      "events": [],
+      "offsetX": 0,
+      "offsetY": 0
     },
     {
-      "img": "lucy_walk.png",
-      "source": "lucy_walk.png",
+      "img": "atlas_lucy_walk.png",
+      "source": "atlas_lucy_walk.png",
       "rect": {
-        "x": 420,
+        "x": 426,
         "y": 0,
         "w": 70,
         "h": 70
       },
       "duration": 6,
-      "events": []
+      "events": [],
+      "offsetX": 0,
+      "offsetY": 0
     },
     {
-      "img": "lucy_walk.png",
-      "source": "lucy_walk.png",
+      "img": "atlas_lucy_walk.png",
+      "source": "atlas_lucy_walk.png",
       "rect": {
-        "x": 490,
-        "y": 0,
+        "x": 0,
+        "y": 71,
         "w": 70,
         "h": 70
       },
       "duration": 6,
-      "events": []
+      "events": [],
+      "offsetX": 0,
+      "offsetY": 0
     },
     {
-      "img": "lucy_walk.png",
-      "source": "lucy_walk.png",
+      "img": "atlas_lucy_walk.png",
+      "source": "atlas_lucy_walk.png",
       "rect": {
-        "x": 560,
-        "y": 0,
+        "x": 71,
+        "y": 71,
         "w": 70,
         "h": 70
       },
       "duration": 6,
-      "events": []
+      "events": [],
+      "offsetX": 0,
+      "offsetY": 0
     },
     {
-      "img": "lucy_walk.png",
-      "source": "lucy_walk.png",
+      "img": "atlas_lucy_walk.png",
+      "source": "atlas_lucy_walk.png",
       "rect": {
-        "x": 630,
-        "y": 0,
+        "x": 142,
+        "y": 71,
         "w": 70,
         "h": 70
       },
       "duration": 6,
-      "events": []
+      "events": [],
+      "offsetX": 0,
+      "offsetY": 0
     }
   ]
 }
