@@ -6,5 +6,6 @@ var $plugins =
 {"name":"EliMZ_Zoom","status":true,"description":"♦1.3.1♦ Add the default zoom feature to plugin command.","parameters":{"persistentZoomSw":"0"}},
 {"name":"EliMZ_PixelPerfect","status":true,"description":"♦1.0.0♦ Pixel perfect rendering","parameters":{}},
 {"name":"FrameMaster","status":true,"description":"v2.4.0 Unlimited frame-by-frame animation (Godot-style): characters, battlers, pictures, layers, 8-dir auto-pilot, battle director, per-frame scale & rotation.","parameters":{"DefaultBlend":"120","PreloadOnMapLoad":"true","DebugLog":"false","PreviewKey":"F8"}},
-{"name":"PlayerSideScroller","status":true,"description":"Mantém a orientação horizontal do jogador.","parameters":{}}
+{"name":"PlayerSideScroller","status":true,"description":"Mantém a orientação horizontal do jogador.","parameters":{}},
+{"name":"FreeMapDecor","status":true,"description":"Sistema de decoração livre para mapas.","parameters":{}}
 ];
