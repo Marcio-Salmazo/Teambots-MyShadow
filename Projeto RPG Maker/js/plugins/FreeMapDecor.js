@@ -1,7 +1,7 @@
 
 /*:
  * @target MZ
- * @plugindesc Sistema de decoração livre para mapas com posicionamento, camadas e gravação automática.
+ * @plugindesc Sistema de decoração livre com camadas, colisões e salvamento automático.
  *
  * @command add
  * @text Adicionar decoração
@@ -48,6 +48,39 @@
  * @type number
  * @default 3
  *
+ * @arg solid
+ * @text Sólido
+ * @type boolean
+ * @default false
+ *
+ * @arg hitboxWidth
+ * @text Largura da colisão (tiles)
+ * @type number
+ * @decimals 2
+ * @default 1
+ *
+ * @arg hitboxHeight
+ * @text Altura da colisão (tiles)
+ * @type number
+ * @decimals 2
+ * @default 1
+ *
+ * @arg hitboxOffsetX
+ * @text Deslocamento X da colisão
+ * @type number
+ * @decimals 2
+ * @min -999
+ * @max 999
+ * @default 0
+ *
+ * @arg hitboxOffsetY
+ * @text Deslocamento Y da colisão
+ * @type number
+ * @decimals 2
+ * @min -999
+ * @max 999
+ * @default 0
+ *
  * @command remove
  * @text Remover decoração
  *
@@ -65,7 +98,12 @@
 
     const PLUGIN = "FreeMapDecor";
 
+    // F7 ativa/desativa o modo de edição.
     Input.keyMapper[118] = "freeMapDecorEdit";
+
+    // =====================================================
+    // DADOS DAS DECORAÇÕES
+    // =====================================================
 
     function decorations() {
         $gameSystem._freeMapDecorations ??= {};
@@ -84,6 +122,10 @@
             scene._spriteset.refreshFreeMapDecorations();
         }
     }
+
+    // =====================================================
+    // IDENTIFICAR EVENTO DE ORIGEM
+    // =====================================================
 
     function eventCommandSource(interpreter) {
         const eventId = interpreter?._eventId || 0;
@@ -121,6 +163,8 @@
 
             if (!id || !image) return;
 
+            const previous = decorations()[id];
+
             decorations()[id] = {
                 id,
                 image,
@@ -135,7 +179,23 @@
 
                 layer: Number(args.layer ?? 3),
 
-                source: eventCommandSource(this)
+                solid: String(args.solid) === "true",
+
+                hitboxWidth: Math.max(
+                    0.1,
+                    Number(args.hitboxWidth || 1)
+                ),
+
+                hitboxHeight: Math.max(
+                    0.1,
+                    Number(args.hitboxHeight || 1)
+                ),
+
+                hitboxOffsetX: Number(args.hitboxOffsetX || 0),
+
+                hitboxOffsetY: Number(args.hitboxOffsetY || 0),
+
+                source: eventCommandSource(this) || previous?.source || null
             };
 
             refresh();
@@ -214,7 +274,7 @@
     }
 
     // =====================================================
-    // SALVAR COORDENADAS NO JSON DO MAPA
+    // SALVAR POSIÇÃO E COLISÃO NO JSON DO MAPA
     // =====================================================
 
     function saveDecorationCoordinatesToMap() {
@@ -286,9 +346,27 @@
 
             const args = command.parameters[3];
 
+            // Posição.
             args.x = Number(data.x.toFixed(2)).toString();
-
             args.y = Number(data.y.toFixed(2)).toString();
+
+            // Configurações de colisão.
+            args.solid = String(data.solid);
+
+            args.hitboxWidth =
+                Number(data.hitboxWidth).toString();
+
+            args.hitboxHeight =
+                Number(data.hitboxHeight).toString();
+
+            args.hitboxOffsetX =
+                Number(data.hitboxOffsetX).toString();
+
+            args.hitboxOffsetY =
+                Number(data.hitboxOffsetY).toString();
+
+            // Camada.
+            args.layer = Number(data.layer).toString();
 
             updated++;
         }
@@ -342,6 +420,8 @@
 
         this._freeMapDecorDragOffset = null;
 
+        this._freeMapDecorShowHitboxes = true;
+
         this.refreshFreeMapDecorations();
     };
 
@@ -357,12 +437,24 @@
 
             this._tilemap.removeChild(sprite);
 
-            sprite.bitmap = null;
+            sprite.destroy({
+                children: true,
+                texture: false,
+                baseTexture: false
+            });
         }
 
         this._freeMapDecorationSprites = [];
 
         for (const data of Object.values(decorations())) {
+
+            // Compatibilidade com decorações antigas.
+            data.layer ??= 3;
+            data.solid ??= false;
+            data.hitboxWidth ??= 1;
+            data.hitboxHeight ??= 1;
+            data.hitboxOffsetX ??= 0;
+            data.hitboxOffsetY ??= 0;
 
             const sprite = new Sprite();
 
@@ -376,7 +468,12 @@
 
             sprite._decorData = data;
 
-            sprite.z = Number(data.layer ?? 3);
+            sprite.z = Number(data.layer);
+
+            // Desenho da hitbox como filho do sprite.
+            sprite._collisionGraphics = new PIXI.Graphics();
+
+            sprite.addChild(sprite._collisionGraphics);
 
             this._tilemap.addChild(sprite);
 
@@ -384,6 +481,8 @@
         }
 
         this.updateFreeMapDecorationPositions();
+
+        this.updateFreeMapDecorHitboxes();
     };
 
     // =====================================================
@@ -404,8 +503,57 @@
                 $gameMap.adjustY(d.y) * $gameMap.tileHeight()
                 + $gameMap.tileHeight();
 
-            // Camada manual definida no evento.
             sprite.z = Number(d.layer ?? 3);
+        }
+    };
+
+    // =====================================================
+    // DESENHAR HITBOXES
+    // =====================================================
+
+    Spriteset_Map.prototype.updateFreeMapDecorHitboxes = function() {
+
+        const tw = $gameMap.tileWidth();
+        const th = $gameMap.tileHeight();
+
+        for (const sprite of this._freeMapDecorationSprites || []) {
+
+            const data = sprite._decorData;
+
+            const graphics = sprite._collisionGraphics;
+
+            if (!graphics) continue;
+
+            graphics.clear();
+
+            graphics.visible =
+                this._freeMapDecorEditMode &&
+                this._freeMapDecorShowHitboxes &&
+                data.solid;
+
+            if (!graphics.visible) continue;
+
+            const width = data.hitboxWidth * tw;
+            const height = data.hitboxHeight * th;
+
+            const left =
+                data.hitboxOffsetX * tw - width / 2;
+
+            const top =
+                data.hitboxOffsetY * th - height;
+
+            graphics.lineStyle(2, 0xff3333, 0.95);
+
+            graphics.beginFill(0xff3333, 0.15);
+
+            graphics.drawRect(
+                left,
+                top,
+                width,
+                height
+            );
+
+            graphics.endFill();
         }
     };
 
@@ -432,6 +580,8 @@
                 : "DESATIVADO"
         );
 
+        this.updateFreeMapDecorHitboxes();
+
         if (wasEditing) {
 
             try {
@@ -454,14 +604,13 @@
             } catch (error) {
 
                 console.error(
-                    "[FreeMapDecor] Erro ao salvar coordenadas:",
+                    "[FreeMapDecor] Erro ao salvar:",
                     error
                 );
 
                 window.alert(
-                    "Não foi possível gravar as coordenadas no arquivo do mapa.\n\n" +
-                    error.message +
-                    "\n\nConsulte o console (F8) para mais detalhes."
+                    "Não foi possível gravar as alterações no arquivo do mapa.\n\n" +
+                    error.message
                 );
             }
         }
@@ -579,6 +728,105 @@
     };
 
     // =====================================================
+    // SISTEMA DE COLISÃO
+    // =====================================================
+
+    function freeMapDecorCollision(x, y) {
+
+        const objects = Object.values(decorations());
+
+        // Dimensões da hitbox da Lucy, em tiles.
+        const playerWidth = 0.6;
+        const playerHeight = 0.6;
+
+        // Posição da hitbox da personagem.
+        const playerLeft =
+            x + (1 - playerWidth) / 2;
+
+        const playerRight =
+            playerLeft + playerWidth;
+
+        const playerTop =
+            y + 1 - playerHeight;
+
+        const playerBottom =
+            y + 1;
+
+        for (const data of objects) {
+
+            if (!data.solid) continue;
+
+            const width = data.hitboxWidth ?? 1;
+            const height = data.hitboxHeight ?? 1;
+
+            // Hitbox do objeto.
+            const obstacleLeft =
+                data.x + 0.5 - width / 2 +
+                (data.hitboxOffsetX || 0);
+
+            const obstacleRight =
+                obstacleLeft + width;
+
+            const obstacleTop =
+                data.y + 1 - height +
+                (data.hitboxOffsetY || 0);
+
+            const obstacleBottom =
+                obstacleTop + height;
+
+            const overlapX =
+                playerLeft < obstacleRight &&
+                playerRight > obstacleLeft;
+
+            const overlapY =
+                playerTop < obstacleBottom &&
+                playerBottom > obstacleTop;
+
+            if (overlapX && overlapY) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // =====================================================
+    // INTEGRAR COLISÃO AO MOVIMENTO DA LUCY
+    // =====================================================
+
+    const _Game_Player_canPass =
+        Game_Player.prototype.canPass;
+
+    Game_Player.prototype.canPass = function(x, y, d) {
+
+        // Preserva as verificações originais do RPG Maker.
+        if (!_Game_Player_canPass.call(this, x, y, d)) {
+            return false;
+        }
+
+        if (this !== $gamePlayer) {
+            return true;
+        }
+
+        // Durante a edição, permite posicionar os objetos
+        // sem interferência das colisões.
+        const scene = SceneManager._scene;
+
+        if (
+            scene instanceof Scene_Map &&
+            scene._spriteset?._freeMapDecorEditMode
+        ) {
+            return true;
+        }
+
+        const nextX = $gameMap.roundXWithDirection(x, d);
+
+        const nextY = $gameMap.roundYWithDirection(y, d);
+
+        return !freeMapDecorCollision(nextX, nextY);
+    };
+
+    // =====================================================
     // ATUALIZAÇÃO PRINCIPAL
     // =====================================================
 
@@ -602,6 +850,8 @@
 
             this.updateFreeMapDecorationPositions();
         }
+
+        this.updateFreeMapDecorHitboxes();
     };
 
 })();
